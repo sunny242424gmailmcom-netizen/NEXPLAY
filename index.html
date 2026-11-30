@@ -1,1 +1,724 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>NEXPLAY | Gaming Universe</title>
+
+<style>
+:root{
+ --bg:#080808;
+ --panel:#151515;
+ --card:#1d1a12;
+ --gold:#D4AF37;
+ --light:#F5DE9B;
+ --muted:#b9a879;
+ --border:#59471f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:var(--bg);
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+button{cursor:pointer;font:inherit}
+header{
+ background:#101010;
+ border-bottom:1px solid var(--border);
+ padding:15px 5%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ position:sticky;
+ top:0;
+ z-index:5;
+}
+.logo{
+ color:var(--gold);
+ font-size:27px;
+ font-weight:900;
+ letter-spacing:3px;
+}
+.logo small{
+ display:block;
+ font-size:9px;
+ letter-spacing:3px;
+ text-align:center;
+ margin-top:4px;
+}
+.header-right{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+.profile{
+ border:1px solid var(--gold);
+ border-radius:30px;
+ padding:9px 15px;
+ color:var(--gold);
+ background:#17140d;
+}
+.container{
+ width:min(1150px,94%);
+ margin:auto;
+}
+.welcome{
+ padding:25px 0;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+}
+.welcome h2{color:var(--gold);font-size:22px}
+.welcome p{color:var(--muted);font-size:13px;margin-top:7px}
+.wallet{
+ background:linear-gradient(130deg,#29200d,#15130e);
+ border:1px solid var(--gold);
+ border-radius:17px;
+ padding:20px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+}
+.wallet small{color:var(--muted)}
+.wallet h2{font-size:30px;color:var(--light);margin-top:7px}
+.wallet button{
+ background:linear-gradient(135deg,#f4df9e,#c69a32);
+ border:0;border-radius:9px;
+ padding:12px 20px;
+ color:#171109;font-weight:bold;
+}
+.section{margin-top:30px}
+.section-title{
+ color:var(--gold);
+ font-size:21px;
+ margin-bottom:16px;
+}
+.categories{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:13px;
+}
+.category{
+ background:linear-gradient(145deg,#29210f,#15130d);
+ border:1px solid var(--border);
+ border-radius:14px;
+ text-align:center;
+ padding:20px 8px;
+}
+.category .icon{font-size:35px;margin-bottom:10px}
+.category h3{color:var(--light);font-size:15px}
+.category p{font-size:11px;color:var(--muted);margin-top:6px}
+.game-panel{
+ background:#141414;
+ border:1px solid var(--border);
+ border-radius:18px;
+ overflow:hidden;
+}
+.game-heading{
+ padding:19px;
+ background:linear-gradient(110deg,#34270e,#17140d);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+}
+.game-heading h2{color:var(--light);font-size:21px}
+.game-heading p{color:var(--muted);font-size:12px;margin-top:6px}
+.timer{
+ color:var(--gold);
+ font-size:27px;
+ font-weight:bold;
+ letter-spacing:3px;
+}
+.periods{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:8px;padding:15px;
+}
+.period{
+ background:#202020;
+ color:#bbb;
+ border:1px solid #444;
+ border-radius:10px;
+ padding:12px 5px;
+}
+.period.active{
+ background:linear-gradient(135deg,#f3dc98,#b98b29);
+ color:#171109;
+ border-color:var(--gold);
+ font-weight:bold;
+}
+.period span{display:block;font-size:11px;margin-top:5px}
+.round-info{
+ margin:0 15px;
+ padding:16px;
+ background:#211c10;
+ border:1px solid var(--border);
+ border-radius:12px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+}
+.round-info small{color:var(--muted)}
+.round-info strong{color:var(--gold);font-size:13px}
+.game-body{padding:16px}
+.subtitle{color:var(--muted);font-size:13px;margin:7px 0 13px}
+.choice-grid{
+ display:grid;
+ grid-template-columns:repeat(5,1fr);
+ gap:10px;
+}
+.number{
+ aspect-ratio:1;
+ border-radius:50%;
+ border:2px solid #92732c;
+ background:radial-gradient(circle at 35% 25%,#f8e8ba,#bd902c 60%,#6f5017);
+ color:#171109;
+ font-weight:900;
+ font-size:25px;
+ box-shadow:inset 0 2px 5px #fff7;
+}
+.number.selected{
+ outline:3px solid white;
+ outline-offset:2px;
+ transform:scale(.94);
+}
+.selection{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin-top:20px;
+}
+.choice{
+ padding:17px 5px;
+ border-radius:10px;
+ border:1px solid var(--gold);
+ background:#1b170d;
+ color:var(--light);
+ font-size:19px;
+ font-weight:bold;
+}
+.choice.selected{
+ background:linear-gradient(135deg,#f4df9e,#b98b29);
+ color:#171109;
+}
+.score-row{
+ display:flex;gap:9px;
+ margin-top:17px;
+ align-items:center;
+ flex-wrap:wrap;
+}
+.score-row button{
+ background:#242424;
+ border:1px solid #51421e;
+ color:#ddd;
+ padding:10px 15px;
+ border-radius:8px;
+}
+.score-row button.active{
+ background:var(--gold);
+ color:#111;
+}
+.play-btn{
+ width:100%;
+ margin-top:17px;
+ border:0;
+ padding:15px;
+ border-radius:10px;
+ background:linear-gradient(120deg,#f8e6ac,#c19532);
+ color:#15100a;
+ font-weight:900;
+ font-size:16px;
+}
+.result{
+ display:none;
+ background:#201a0c;
+ border:1px solid var(--gold);
+ border-radius:12px;
+ padding:18px;
+ text-align:center;
+ margin-top:16px;
+}
+.result h2{color:var(--gold);font-size:30px;margin:8px}
+.result p{color:var(--muted);font-size:13px}
+.history-tabs{
+ display:flex;gap:8px;flex-wrap:wrap;
+ margin-bottom:12px;
+}
+.history-tabs button{
+ padding:10px 15px;
+ border:1px solid var(--border);
+ background:#191919;
+ color:#bbb;border-radius:8px;
+}
+.history-tabs button.active{
+ background:var(--gold);color:#111;
+}
+.history-wrap{overflow-x:auto}
+table{
+ width:100%;border-collapse:collapse;
+ min-width:420px;
+}
+th,td{
+ padding:13px 10px;
+ text-align:center;
+ border-bottom:1px solid #333;
+ font-size:13px;
+}
+th{color:var(--gold);background:#201b10}
+td{color:#ddd}
+footer{
+ text-align:center;
+ color:var(--muted);
+ padding:35px 15px 100px;
+ font-size:12px;
+ border-top:1px solid var(--border);
+ margin-top:35px;
+}
+.bottom-nav{
+ display:flex;
+ justify-content:space-around;
+ background:#111;
+ border-top:1px solid var(--gold);
+ padding:12px 5px;
+ position:fixed;
+ bottom:0;left:0;right:0;
+ z-index:6;
+}
+.bottom-nav button{
+ background:none;border:0;
+ color:#aaa;font-size:11px;
+ display:flex;flex-direction:column;
+ align-items:center;gap:5px;
+}
+.bottom-nav button.active{color:var(--gold)}
+.bottom-nav b{font-size:20px}
+.toast{
+ position:fixed;
+ bottom:85px;left:50%;
+ transform:translateX(-50%);
+ background:#29200e;
+ border:1px solid var(--gold);
+ color:var(--light);
+ padding:12px 20px;
+ border-radius:10px;
+ display:none;z-index:20;
+ text-align:center;
+ width:max-content;max-width:90%;
+}
+@media(min-width:800px){
+ .container{padding-bottom:20px}
+ .categories{grid-template-columns:repeat(4,1fr)}
+ .game-panel{max-width:800px;margin:auto}
+ .section-title{text-align:left}
+ .bottom-nav{
+  position:static;
+  justify-content:center;
+  gap:80px;
+  margin-top:25px;
+  border:1px solid var(--border);
+  border-radius:12px;
+ }
+ footer{padding-bottom:30px}
+}
+@media(max-width:500px){
+ header{padding:13px 15px}
+ .logo{font-size:22px}
+ .profile{font-size:12px;padding:8px}
+ .welcome h2{font-size:18px}
+ .wallet h2{font-size:25px}
+ .categories{grid-template-columns:repeat(2,1fr)}
+ .game-heading h2{font-size:17px}
+ .timer{font-size:22px}
+ .number{font-size:21px}
+ .period{font-size:12px}
+ .period span{font-size:10px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">
+  ♛ NEXPLAY
+  <small>YOUR GAMING UNIVERSE</small>
+ </div>
+ <div class="header-right">
+  <button class="profile" onclick="showToast('Player profile demo')">
+   ♙ PLAYER
+  </button>
+ </div>
+</header>
+
+<main class="container">
+
+ <section class="welcome">
+  <div>
+   <h2>WELCOME TO NEXPLAY</h2>
+   <p>Your world. Your games. Your experience.</p>
+  </div>
+  <div style="color:#D4AF37;font-size:30px">♛</div>
+ </section>
+
+ <section class="wallet">
+  <div>
+   <small>YOUR VIRTUAL POINTS</small>
+   <h2 id="balance">1,000 PTS</h2>
+   <small>Entertainment demo balance</small>
+  </div>
+  <button onclick="showToast('Virtual points are for demo play only.')">
+   MY POINTS
+  </button>
+ </section>
+
+ <section class="section">
+  <h2 class="section-title">♛ GAME CATEGORIES</h2>
+  <div class="categories">
+   <div class="category">
+    <div class="icon">🎲</div>
+    <h3>BIG & SMALL</h3>
+    <p>Number game</p>
+   </div>
+   <div class="category">
+    <div class="icon">🃏</div>
+    <h3>CARD GAMES</h3>
+    <p>Coming soon</p>
+   </div>
+   <div class="category">
+    <div class="icon">🎯</div>
+    <h3>ARCADE</h3>
+    <p>Coming soon</p>
+   </div>
+   <div class="category">
+    <div class="icon">♟</div>
+    <h3>MORE GAMES</h3>
+    <p>Coming soon</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="section">
+  <h2 class="section-title">♛ BIG & SMALL GAME</h2>
+  <div class="game-panel">
+
+   <div class="game-heading">
+    <div>
+     <h2>BIG & SMALL</h2>
+     <p>Choose a number or size</p>
+    </div>
+    <div style="text-align:right">
+     <small style="color:#b9a879">TIME LEFT</small>
+     <div class="timer" id="timer">00:30</div>
+    </div>
+   </div>
+
+   <div class="periods">
+    <button class="period active" onclick="setPeriod(30,this)">
+     30 Sec<span>Quick Round</span>
+    </button>
+    <button class="period" onclick="setPeriod(60,this)">
+     1 Min<span>Standard</span>
+    </button>
+    <button class="period" onclick="setPeriod(180,this)">
+     3 Min<span>Classic</span>
+    </button>
+    <button class="period" onclick="setPeriod(300,this)">
+     5 Min<span>Long Round</span>
+    </button>
+   </div>
+
+   <div class="round-info">
+    <div>
+     <small>ROUND ID</small><br>
+     <strong id="periodId">NEX-000001</strong>
+    </div>
+    <div style="text-align:right">
+     <small>GAME MODE</small><br>
+     <strong>VIRTUAL POINTS</strong>
+    </div>
+   </div>
+
+   <div class="game-body">
+    <p class="subtitle">SELECT YOUR NUMBER (0–9)</p>
+
+    <div class="choice-grid" id="numbers">
+     <button class="number" onclick="selectNumber(0,this)">0</button>
+     <button class="number" onclick="selectNumber(1,this)">1</button>
+     <button class="number" onclick="selectNumber(2,this)">2</button>
+     <button class="number" onclick="selectNumber(3,this)">3</button>
+     <button class="number" onclick="selectNumber(4,this)">4</button>
+     <button class="number" onclick="selectNumber(5,this)">5</button>
+     <button class="number" onclick="selectNumber(6,this)">6</button>
+     <button class="number" onclick="selectNumber(7,this)">7</button>
+     <button class="number" onclick="selectNumber(8,this)">8</button>
+     <button class="number" onclick="selectNumber(9,this)">9</button>
+    </div>
+
+    <p class="subtitle">OR SELECT GAME SIZE</p>
+    <div class="selection">
+     <button class="choice" onclick="selectSize('BIG',this)">
+      BIG<br><small>5 – 9</small>
+     </button>
+     <button class="choice" onclick="selectSize('SMALL',this)">
+      SMALL<br><small>0 – 4</small>
+     </button>
+    </div>
+
+    <p class="subtitle">SELECT VIRTUAL POINTS</p>
+    <div class="score-row">
+     <button class="active" onclick="setPoints(10,this)">10</button>
+     <button onclick="setPoints(20,this)">20</button>
+     <button onclick="setPoints(50,this)">50</button>
+     <button onclick="setPoints(100,this)">100</button>
+    </div>
+
+    <button class="play-btn" onclick="playGame()">
+     PLAY DEMO
+    </button>
+
+    <div class="result" id="result">
+     <p>YOUR DEMO RESULT</p>
+     <h2 id="resultNumber">0</h2>
+     <p id="resultText"></p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="history">
+  <h2 class="section-title">♛ GAME HISTORY</h2>
+  <div class="game-panel" style="padding:15px">
+   <div class="history-tabs">
+    <button class="active" onclick="showHistory('all',this)">All Results</button>
+    <button onclick="showHistory('mine',this)">My History</button>
+   </div>
+   <div class="history-wrap">
+    <table>
+     <thead>
+      <tr>
+       <th>Round</th>
+       <th>Number</th>
+       <th>Size</th>
+       <th>Points</th>
+      </tr>
+     </thead>
+     <tbody id="historyBody">
+      <tr><td colspan="4">No results yet. Play a demo round!</td></tr>
+     </tbody>
+    </table>
+   </div>
+  </div>
+ </section>
+
+ <div class="section notice" style="color:#b9a879;background:#15120b;border:1px solid #59471f;border-radius:12px;padding:15px;font-size:12px;line-height:1.6">
+  NEXPLAY DEMO GAME: All points are virtual and have no monetary value. No real-money betting, deposits, prizes or withdrawals. Results are generated locally for entertainment.
+ </div>
+
+</main>
+
+<footer>
+ <div class="logo">♛ NEXPLAY</div>
+ <br>
+ YOUR GAMING UNIVERSE
+ <br><br>
+ © 2026 NEXPLAY. ALL RIGHTS RESERVED.
+</footer>
+
+<nav class="bottom-nav">
+ <button class="active" onclick="goHome(this)">
+  <b>⌂</b>Home
+ </button>
+ <button onclick="goHistory(this)">
+  <b>▤</b>History
+ </button>
+ <button onclick="showToast('Virtual points demo')">
+  <b>♛</b>Points
+ </button>
+ <button onclick="showToast('Promotions coming soon')">
+  <b>☆</b>Offers
+ </button>
+ <button onclick="showToast('Profile demo')">
+  <b>♙</b>Account
+ </button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let balance=1000;
+let selectedNumber=null;
+let selectedSize=null;
+let points=10;
+let duration=30;
+let remaining=30;
+let round=1;
+let history=[];
+let historyMode='all';
+let timerInterval=null;
+let lastPlayed=false;
+
+function showToast(message){
+ const toast=document.getElementById('toast');
+ toast.innerText=message;
+ toast.style.display='block';
+ setTimeout(()=>toast.style.display='none',2500);
+}
+
+function updateBalance(){
+ document.getElementById('balance').innerText=
+ balance.toLocaleString()+' PTS';
+}
+
+function selectNumber(number,button){
+ selectedNumber=number;
+ selectedSize=null;
+ document.querySelectorAll('.number').forEach(b=>b.classList.remove('selected'));
+ document.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected'));
+ button.classList.add('selected');
+}
+
+function selectSize(size,button){
+ selectedSize=size;
+ selectedNumber=null;
+ document.querySelectorAll('.number').forEach(b=>b.classList.remove('selected'));
+ document.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected'));
+ button.classList.add('selected');
+}
+
+function setPoints(value,button){
+ points=value;
+ document.querySelectorAll('.score-row button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+}
+
+function setPeriod(seconds,button){
+ duration=seconds;
+ remaining=seconds;
+ document.querySelectorAll('.period').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ updateTimer();
+ showToast('Round duration changed');
+}
+
+function updateTimer(){
+ let m=Math.floor(remaining/60);
+ let s=remaining%60;
+ document.getElementById('timer').innerText=
+ String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+
+function newRound(){
+ round++;
+ document.getElementById('periodId').innerText=
+ 'NEX-'+String(round).padStart(6,'0');
+ remaining=duration;
+ updateTimer();
+}
+
+function playGame(){
+ if(selectedNumber===null && selectedSize===null){
+  showToast('Please select a number or BIG / SMALL');
+  return;
+ }
+ if(balance<points){
+  showToast('Not enough virtual points');
+  return;
+ }
+
+ // Virtual demo scoring only.
+ let result=Math.floor(Math.random()*10);
+ let size=result>=5?'BIG':'SMALL';
+ let won=(selectedNumber!==null)
+   ? selectedNumber===result
+   : selectedSize===size;
+
+ if(won){
+  balance+=points;
+ }else{
+  balance-=points;
+ }
+ updateBalance();
+
+ document.getElementById('result').style.display='block';
+ document.getElementById('resultNumber').innerText=result;
+ document.getElementById('resultText').innerText=
+  'Result: '+size+' | '+(won?'You earned '+points+' virtual points!':'You lost '+points+' virtual points.');
+
+ history.unshift({
+  id:document.getElementById('periodId').innerText,
+  number:result,
+  size:size,
+  points:(won?'+':'-')+points,
+  won:won
+ });
+ history=history.slice(0,30);
+ renderHistory();
+
+ selectedNumber=null;
+ selectedSize=null;
+ document.querySelectorAll('.number').forEach(b=>b.classList.remove('selected'));
+ document.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected'));
+
+ newRound();
+}
+
+function renderHistory(){
+ let body=document.getElementById('historyBody');
+ let data=history;
+ if(data.length===0){
+  body.innerHTML='<tr><td colspan="4">No results yet.</td></tr>';
+  return;
+ }
+ body.innerHTML=data.map(item=>`
+ <tr>
+ <td>${item.id}</td>
+ <td style="color:#D4AF37;font-weight:bold">${item.number}</td>
+ <td>${item.size}</td>
+ <td>${item.points} PTS</td>
+ </tr>`).join('');
+}
+
+function showHistory(mode,button){
+ historyMode=mode;
+ document.querySelectorAll('.history-tabs button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ renderHistory();
+}
+
+function goHome(button){
+ document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goHistory(button){
+ document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ document.getElementById('history').scrollIntoView({behavior:'smooth'});
+}
+
+timerInterval=setInterval(()=>{
+ remaining--;
+ if(remaining<=0){
+  remaining=0;
+  updateTimer();
+  newRound();
+ }else{
+  updateTimer();
+ }
+},1000);
+
+updateBalance();
+updateTimer();
+</script>
+
+</body>
+</html>
